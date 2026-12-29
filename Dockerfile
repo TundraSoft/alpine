@@ -95,7 +95,9 @@ ENV PUID=1000 \
 
 COPY --from=src /install /
 
+# The release archive never changes, so bring in the fixes made since.
 RUN set -eux; \
+  apk upgrade --no-cache; \
   apk add --no-cache apk-tools ca-certificates gettext libintl shadow ssl_client tzdata wget; \
   cp /usr/bin/envsubst /usr/local/bin/envsubst; \
   update-ca-certificates; \
